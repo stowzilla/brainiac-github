@@ -811,7 +811,7 @@ module Brainiac
             return unless pid
 
             register_session(card_key, pid, log_file: log_file, agent_name: agent_name,
-                                               title: "PR ##{pr_number}: #{comment_body}")
+                                            title: "PR ##{pr_number}: #{comment_body}")
           end
 
           def dispatch_pr_review(card_number, card_key, card_info, pr_number, review, reviewer,
@@ -864,7 +864,7 @@ module Brainiac
             return unless pid
 
             register_session(card_key, pid, log_file: log_file, agent_name: agent_name,
-                                               title: "PR ##{pr_number} review: #{review['body']}")
+                                            title: "PR ##{pr_number} review: #{review["body"]}")
           end
 
           # run_agent options for the CLI provider, model, effort and profile of a dispatch.
