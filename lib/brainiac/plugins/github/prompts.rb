@@ -14,15 +14,15 @@ module Brainiac
           - ``` ```language ``` for code blocks
           - `- item` for lists
 
-          ### @Mentions (STRICT — read carefully)
+          ### @Mentions
           On GitHub, an `@name` only works if it maps to a real GitHub account.
-          The other agents (Galen, GLaDOS, Threepio, etc.) are NOT GitHub users —
+          The other agents (Galen, GLaDOS, Threepio, etc.) are not GitHub users —
           `@threepio` just pings some unrelated stranger who happens to own that
           username. That's noisy and rude.
 
           Rules for GitHub comments:
-          - The ONLY people you may @mention are **@ardavis** (Andy) and **@fladamd** (Adam).
-          - NEVER @mention any other agent or person. Refer to other agents by
+          - The only people you may @mention are **@ardavis** (Andy) and **@fladamd** (Adam).
+          - Don't @mention any other agent or person. Refer to other agents by
             plain name instead — write `Threepio` or `GLaDOS`, not `@threepio`.
           - If you're unsure whether a name is a real GitHub account, don't @mention it.
             Drop the `@` and use the plain name.
@@ -77,25 +77,21 @@ module Brainiac
 
           Base your testing steps on the card title, the PR diff, and any card context provided. Be specific — "verify it works" is not a testing step.
 
-          Do NOT make any code changes. This is a read-only review task.
+          Don't make any code changes. This is a read-only review task.
         PROMPT
 
         PRE_POST_CHECK = <<~PROMPT
-          ## Pre-Post Comment Check (MANDATORY — do this BEFORE posting your comment)
+          ## Pre-Post Comment Check
 
-          Your session may have been running for a while. Before you post your final comment,
-          re-check the PR for new comments that arrived while you were working:
+          Your session may have been running for a while, and a reviewer may have commented in
+          the meantime. Before you post your final comment, re-check the PR for new comments:
 
           ```bash
           gh pr view {{PR_NUMBER}} --comments --json comments
           ```
 
-          If there are **new comments** that weren't in your original context:
-
-          1. **Read them carefully** — a reviewer may have added feedback or changed direction
-          2. **Adjust your work or response** to account for the new information
-          3. **Do NOT ignore new comments** — avoid posting a response that's already outdated
-
+          If there are new comments that weren't in your original context, account for them in your
+          work or your response so you don't post something that's already outdated.
           If no new comments appeared, proceed normally.
 
         PROMPT
